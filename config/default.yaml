@@ -1,0 +1,48 @@
+# Default configuration for Abstract API Usage workflow
+#
+# Data generation settings
+data:
+  length: 200
+  start_price: 100.0
+  seed: 42
+
+# Indicators to compute in batch mode
+indicators:
+  - name: SMA
+    parameters:
+      timeperiod: 20
+    label: SMA_20
+
+  - name: SMA
+    parameters:
+      timeperiod: 50
+    label: SMA_50
+
+  - name: RSI
+    parameters:
+      timeperiod: 14
+
+  - name: BBANDS
+    parameters:
+      timeperiod: 20
+      nbdevup: 2.0
+      nbdevdn: 2.0
+
+  - name: MACD
+    parameters:
+      fastperiod: 12
+      slowperiod: 26
+      signalperiod: 9
+
+  - name: STOCH
+    parameters:
+      fastk_period: 5
+      slowk_period: 3
+      slowk_matype: 0
+      slowd_period: 3
+      slowd_matype: 0
+
+# Groups to compute in group batch mode
+groups:
+  - Momentum Indicators
+  - Overlap Studies
